@@ -23,6 +23,16 @@ void InfoHeader::SaveToFile(std::ofstream &file)
     file.write((char *)&this->vertical_resolution, sizeof(uint32_t));
     file.write((char *)&this->color_table_entries, sizeof(uint32_t));
     file.write((char *)&this->important_colors, sizeof(uint32_t));
+
+    file.write((char *)&this->red_mask, sizeof(uint32_t));
+    file.write((char *)&this->green_mask, sizeof(uint32_t));
+    file.write((char *)&this->blue_mask, sizeof(uint32_t));
+    file.write((char *)&this->alpha_mask, sizeof(uint32_t));
+    file.write((char *)&this->color_space_type, sizeof(uint32_t));
+    file.write((char *)this->color_endpoints, sizeof(this->color_endpoints));
+    file.write((char *)&this->gamma_red, sizeof(uint32_t));
+    file.write((char *)&this->gamma_green, sizeof(uint32_t));
+    file.write((char *)&this->gamma_blue, sizeof(uint32_t));
 }
 
 void Pixel::SaveToFile(std::ofstream &file)
@@ -41,14 +51,15 @@ void BitMap::Save(const std::vector<uint8_t> &data, uint32_t width, uint32_t hei
 {
     std::ofstream bitmap_file(file_path + ".bmp", std::ios::binary);
 
-    Header header;
-    header.length = width * height;
-    header.SaveToFile(bitmap_file);
-
     InfoHeader info_header;
     info_header.width = width;
     info_header.height = height;
     info_header.raw_data_size = data.size();
+
+    Header header;
+    header.length = header.data_offset + info_header.raw_data_size; 
+    
+    header.SaveToFile(bitmap_file);
     info_header.SaveToFile(bitmap_file);
 
     for (size_t i = 3; i < width*height*4; i+=4)

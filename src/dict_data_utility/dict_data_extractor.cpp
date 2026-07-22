@@ -37,7 +37,7 @@ void DictDataExtractor::Extract()
     texture_metadata->Parse();
     
     texture_manager = std::make_unique<TextureManager>(*file_table, *texture_metadata);
-    //ExtractTextures();
+    ExtractTextures();
 }
 
 void DictDataExtractor::ExtractFiles()
